@@ -1,0 +1,39 @@
+# Render blueprint: defines the web service so Render can recreate it from
+# this file alone. Push to GitHub, click "New Blueprint" in Render, point at
+# this repo, done.
+#
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: smart-price-intel
+    runtime: python
+    plan: free                          # 15-min sleep; 750 hrs/month
+    region: frankfurt                   # closest to Turin; change to 'oregon'/'ohio' for US
+
+    # Render reads .python-version automatically.
+
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r requirements.txt
+
+    startCommand: |
+      streamlit run app/streamlit_app.py \
+        --server.port=$PORT \
+        --server.address=0.0.0.0 \
+        --server.headless=true \
+        --browser.gatherUsageStats=false
+
+    healthCheckPath: /_stcore/health    # Streamlit's built-in health endpoint
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # If you fetch the model from a URL (e.g. Hugging Face Hub), set:
+      # - key: MODEL_URL
+      #   value: https://huggingface.co/<you>/<repo>/resolve/main/olist_model_lite.joblib
+
+    # Auto-deploy on push to main.
+    autoDeploy: true

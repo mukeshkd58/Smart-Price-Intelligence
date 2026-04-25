@@ -1,0 +1,27 @@
+# Streamlit settings applied on every run.
+# https://docs.streamlit.io/library/advanced-features/configuration
+
+[server]
+# Streamlit Cloud sets headless=true automatically; harmless locally.
+headless = true
+# Don't show Streamlit's built-in error reasoning hints in production.
+runOnSave = false
+# 200 MB upload cap (default 200; explicit so behavior is predictable).
+maxUploadSize = 200
+
+[browser]
+# Don't ping Streamlit for usage stats from a deployed app.
+gatherUsageStats = false
+
+[theme]
+# Clean, professional palette. Override at runtime if you want.
+base = "light"
+primaryColor = "#2563eb"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f4f6"
+textColor = "#111827"
+font = "sans serif"
+
+[client]
+# Surface real exceptions to users (helpful during early deployment).
+showErrorDetails = true

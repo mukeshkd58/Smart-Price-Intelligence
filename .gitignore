@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version.local
+
+# Tooling
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Local data and big files — DO NOT commit these.
+data/raw_products.csv
+data/clean_products.csv
+data/features.csv
+data/olist/                    # Olist dataset extracts (~120 MB)
+artifacts/olist_model.joblib   # full-size model (can be 50-150 MB)
+notebooks/figures/*.png        # regenerable
+
+# Keep the small files that the deployed app *does* need.
+!data/sample/
+!artifacts/olist_model_lite.joblib
+!notebooks/figures/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

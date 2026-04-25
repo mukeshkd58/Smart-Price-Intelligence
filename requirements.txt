@@ -1,0 +1,19 @@
+# --- Core ---
+streamlit>=1.28
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.4
+joblib>=1.3
+
+# --- Plots ---
+plotly>=5.17
+
+# Note: xgboost is intentionally NOT in this file. The lite model
+# saved by scripts/train_lite_model.py uses RandomForest only, so the
+# Streamlit Cloud / Render install stays under ~150 MB.
+#
+# If you want to deploy a model trained with xgboost, uncomment:
+# xgboost>=2.0
+#
+# matplotlib / seaborn / scipy / requests / beautifulsoup4 are NOT here:
+# the dashboard doesn't need them. Keep the deploy slim.
